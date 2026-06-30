@@ -1,0 +1,47 @@
+export const projects = [
+  {
+    name: "Football Draft",
+    icon: "/icons/football-draft.svg",
+    orbit: 4,
+    size: 1,
+    speed: 0.18,
+  },
+  {
+    name: "Orbitfolio",
+    icon: "/icons/orbitfolio.svg",
+    orbit: 4,
+    size: 1,
+    speed: 0.18,
+  },
+  {
+    name: "Atlas Multiplayer",
+    icon: "/icons/atlas.svg",
+    orbit: 6,
+    size: 0.95,
+    speed: 0.15,
+    url: "https://atlas-game-4w24.onrender.com",
+  },
+  {
+    name: "AI Weather",
+    icon: "/icons/weather.svg",
+    orbit: 6,
+    size: 0.9,
+    speed: 0.15,
+    url: "https://weatherapp1707.web.app/",
+  },
+  {
+    name: "AI Calculator",
+    icon: "/icons/calculator.svg",
+    orbit: 8,
+    size: 0.9,
+    speed: 0.12,
+  },
+  {
+    name: "Portfolio Website",
+    icon: "/icons/portfolio.svg",
+    orbit: 8,
+    size: 0.9,
+    speed: 0.12,
+    url: "https://abhirup1707-d8691.web.app",
+  },
+];

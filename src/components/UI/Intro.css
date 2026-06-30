@@ -1,0 +1,110 @@
+.intro {
+  position: absolute;
+  top: 70px;
+  left: 70px;
+  z-index: 100;
+
+  color: white;
+}
+
+.intro h1{
+
+animation:
+titleGlow 3.5s ease-in-out infinite;
+
+}
+
+.intro span {
+  color: #63b3ff;
+}
+
+.intro p {
+  margin-top: 25px;
+  font-size: 26px;
+  color: #bbbbbb;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:768px){
+
+.intro{
+
+top:35px;
+
+left:18px;
+
+transform:none;
+
+width:90%;
+
+}
+
+.intro h1{
+
+font-size:30px;
+
+line-height:1.05;
+
+letter-spacing:-1px;
+
+}
+
+.intro p{
+
+font-size:17px;
+
+margin-top:14px;
+
+line-height:1.4;
+
+}
+
+.intro-buttons{
+
+margin-top:24px;
+
+flex-wrap:wrap;
+
+gap:12px;
+
+}
+
+.intro-buttons button{
+
+font-size:14px;
+
+padding:10px 18px;
+
+}
+
+}
+
+@keyframes titleGlow{
+
+0%{
+
+text-shadow:
+0 0 8px rgba(79,195,247,.35),
+0 0 18px rgba(79,195,247,.20);
+
+}
+
+50%{
+
+text-shadow:
+0 0 18px rgba(79,195,247,.65),
+0 0 35px rgba(79,195,247,.45),
+0 0 60px rgba(79,195,247,.20);
+
+}
+
+100%{
+
+text-shadow:
+0 0 8px rgba(79,195,247,.35),
+0 0 18px rgba(79,195,247,.20);
+
+}
+
+}

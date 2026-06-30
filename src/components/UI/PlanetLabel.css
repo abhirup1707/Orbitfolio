@@ -1,0 +1,89 @@
+.planetLabel{
+    color:white;
+    font-weight:700;
+    font-size:16px;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    background:rgba(15,18,30,.75);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+        0 0 18px rgba(79,195,247,.35);
+
+    animation:labelEnter .22s ease-out;
+
+    user-select:none;
+
+    white-space:nowrap;
+}
+.planetLabel{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+.planetLabelIcon{
+
+    width:18px;
+
+    height:18px;
+
+    object-fit:contain;
+
+    filter:
+        brightness(1.4)
+        drop-shadow(0 0 6px #4FC3F7);
+
+}
+@keyframes labelEnter{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(12px)
+scale(.85);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+
+}
+
+}
+@media (max-width:768px){
+
+.planetLabel{
+
+    font-size:8px;
+
+    padding:3px 10px;
+
+    gap:4px;
+
+}
+
+.planetLabelIcon{
+
+    width:14px;
+    height:14px;
+
+}
+
+}
