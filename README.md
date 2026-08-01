@@ -4,7 +4,7 @@ An interactive 3D developer portfolio built with **React**, **Three.js**, and **
 
 ## 🚀 Live Demo
 
-🔗 **Live Website:** https://abhirup-space.vercel.app.com
+🔗 **Live Website:** https://abhirup-space.vercel.app
 
 ## 📂 GitHub Repository
 
