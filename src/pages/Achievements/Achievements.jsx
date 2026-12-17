@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Stars } from "@react-three/drei";
+import PlanetSky from "../../components/Planet/PlanetSky";
+import { OrbitControls } from "@react-three/drei";
 
 import AchievementView from "../../components/Planet/AchievementView";
 
@@ -29,13 +30,7 @@ intensity={22}
 color="#FFD54F"
 />
 
-        <Stars
-          radius={250}
-          depth={80}
-          count={8500}
-          factor={6}
-          fade
-        />
+        <PlanetSky tint="#ffda9f" />
 
         <AchievementView
     title="ACHIEVEMENTS"

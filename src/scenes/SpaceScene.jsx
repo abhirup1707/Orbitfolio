@@ -1,3 +1,5 @@
+import DeepSky from "../components/DeepSky";
+import OrbitalStructures from "../components/OrbitalStructures";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stars } from "@react-three/drei";
 import Intro from "../components/UI/Intro";
@@ -16,6 +18,7 @@ export default function SpaceScene() {
         position: portrait ? [0, 28 * window.innerHeight / window.innerWidth, 30 * window.innerHeight / window.innerWidth] : [0, 16, Math.max(39, 55 * window.innerHeight / window.innerWidth)],
         fov: portrait ? 62 : 45,
       }}>
+        <DeepSky portrait={portrait} />
         <fog attach="fog" args={["#070c20", 65, 165]} />
         <ambientLight intensity={0.85} />
         <directionalLight position={[-6, 8, 4]} intensity={2.1} color="#fff4e8" />
@@ -24,6 +27,7 @@ export default function SpaceScene() {
         <SpaceDust />
         <BackgroundPlanet />
         <RingedPlanet />
+        <OrbitalStructures portrait={portrait} />
         <SolarSystem />
         <ShootingStar />
         <OrbitControls enablePan={false} minDistance={8} maxDistance={115}

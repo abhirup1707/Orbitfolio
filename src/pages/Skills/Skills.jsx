@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Stars } from "@react-three/drei";
+import PlanetSky from "../../components/Planet/PlanetSky";
+import { OrbitControls } from "@react-three/drei";
 
 import PlanetView from "../../components/Planet/PlanetView";
 
@@ -29,13 +30,7 @@ intensity={22}
 color="#69F0AE"
 />
 
-        <Stars
-          radius={250}
-          depth={80}
-          count={8500}
-          factor={6}
-          fade
-        />
+        <PlanetSky tint="#9affcd" />
 
         <PlanetView
     title="SKILLS"
