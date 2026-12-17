@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home/Home";
@@ -11,8 +12,19 @@ import Contact from "./pages/Contact/Contact";
 import Astronaut from "./components/Astronaut";
 import SatelliteCursor from "./components/Cursor/SatelliteCursor";
 
+function subscribe(listener) {
+  window.addEventListener("resize", listener);
+  return () => window.removeEventListener("resize", listener);
+}
+
+function viewport() {
+  return (window.innerWidth < 768 ? "small" : "large") +
+    (window.innerWidth < window.innerHeight ? "-portrait" : "-landscape");
+}
+
 export default function App() {
-  const mobile = window.innerWidth < 768;
+  const layout = useSyncExternalStore(subscribe, viewport);
+  const mobile = layout.startsWith("small");
   return (
     <BrowserRouter>
 
@@ -20,7 +32,7 @@ export default function App() {
 
       <Astronaut />
 
-      <Routes>
+      <Routes key={layout}>
 
         <Route path="/" element={<Home />} />
 

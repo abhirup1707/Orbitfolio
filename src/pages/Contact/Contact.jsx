@@ -1,59 +1,8 @@
-import { Link } from "react-router-dom";
-import { Canvas } from "@react-three/fiber";
-import PlanetSky from "../../components/Planet/PlanetSky";
-import { OrbitControls } from "@react-three/drei";
-
+import PlanetPage from "../PlanetPage/PlanetPage";
 import ContactView from "../../components/Planet/ContactView";
+import { contacts } from "../../data/contacts";
 
-export default function Projects() {
-
-  return (
-
-    <>
-
-      <Link to="/" className="back-link">← Back to Orbitfolio</Link>
-
-      <Canvas dpr={[1, 1.4]} camera={{position:[0,8,16],fov:50}}>
-
-        <color attach="background" args={["#110203"]} />
-
-<fog attach="fog" args={["#110203",18,45]} />
-
-        <ambientLight
-intensity={1.8}
-color="#FFCDD2"
-/>
-
-<pointLight
-position={[0,0,0]}
-intensity={22}
-color="#EF5350"
-/>
-
-        <PlanetSky tint="#ffb8d9" />
-
-        <ContactView
-    title="CONTACTS"
-
-    planetColor="#430370"
-
-    planetTexture="/planet-textures/contact.jpg"
-
-    moonTexture="/moon-textures/purple-moon.jpg"
-/>
-
-<OrbitControls
-  enablePan={false}
-  enableZoom={true}
-  minDistance={6}
-  maxDistance={35}
-  enableRotate={true}
-/>
-
-      </Canvas>
-
-    </>
-
-  );
-
+export default function Contact() {
+  return <PlanetPage title="Contact" background="#110203" tint="#ffb8d9"
+    View={ContactView} items={contacts} />;
 }

@@ -32,7 +32,7 @@
   border-radius: 6px;
 }
 .moon-link:hover img {transform: scale(1.2)}
-.moon-link[href]:hover, .project-list a[href]:hover {color: #83daff}
+.moon-link[href]:hover, .project-list button:hover {color: #83daff}
 .project-list {bottom: 3vh}
 .project-list summary {padding: 12px 20px; font-size: 14px}
 .project-list div {
@@ -48,7 +48,8 @@
   max-height: 65vh;
   overflow: auto;
 }
-.project-list a {
+.project-list button {
+  width: 100%; border: none; background: transparent;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -63,4 +64,32 @@
   .moon-link {width: 32px; height: 32px}
   .moon-link img {width: 19px; height: 19px}
   .moon-link span {font-size: clamp(8px, 2.55vw, 11px); padding: 2px; top: 92%}
+}
+
+.preview {
+  position: absolute; z-index: 110; top: 50%; right: 3vw; translate: 0 -50%;
+  width: min(310px, 24vw); padding: 21px; animation: card-in .25s ease;
+  max-height: 68dvh; overflow: auto;
+}
+@keyframes card-in {from {opacity: 0; transform: translateY(6px)}}
+.preview h2 {display: flex; align-items: center; gap: 12px; padding-right: 22px; font-size: 21px; letter-spacing: -.03em}
+.preview img {width: 24px; height: 24px; filter: brightness(0) invert(1)}
+.preview p {margin: 14px 0; line-height: 1.55; font-size: 14px; color: #cedcf0}
+.preview div {display: flex; flex-wrap: wrap; gap: 6px}
+.preview div span {padding: 4px 8px; color: #a7dfff; background: #74caff17; font-size: 12px; border-radius: 6px}
+.preview button {
+  position: absolute; top: 10px; right: 8px; display: grid; place-items: center;
+  width: 40px; height: 40px; color: #b0c9ed; background: none; border: none; font-size: 19px;
+}
+.preview button:hover {color: white}
+.preview .demo-link {margin-top: 18px; padding: 10px 16px}
+@media(max-width: 1150px), (max-aspect-ratio: 3/2){
+  .preview {top: auto; bottom: 2vh; right: 2vw; translate: none; width: min(330px, 96vw)}
+}
+@media(max-width: 750px){
+  .preview {width: 94vw; right: 3vw; padding: 16px; bottom: max(10px, env(safe-area-inset-bottom))}
+  .preview h2 {font-size: 18px}
+  .preview p {margin: 9px 0; line-height: 1.4}
+  .preview .demo-link {margin-top: 12px}
+  .moon-link {min-width: 38px}
 }

@@ -1,0 +1,54 @@
+.about-layout {
+  position: absolute; z-index: 2; inset: max(90px, 14vh) 0 4vh;
+  display: grid; grid-template-columns: .85fr 1.15fr; width: min(1100px, 92vw);
+  gap: 4vw; margin: auto; color: white; pointer-events: none;
+  align-items: center; height: fit-content; max-height: calc(96dvh - max(90px, 14vh));
+  overflow: auto; scrollbar-width: thin; scrollbar-color: #689ddd66 transparent;
+  animation: reveal .48s ease both;
+}
+.identity {text-align: center}
+.portrait {
+  position: relative; width: clamp(126px, 24vh, 218px); margin: 32px auto 38px;
+  aspect-ratio: 1; border-radius: 50%; padding: 3px;
+  background: linear-gradient(135deg, #c6f7ff, #648ffb, #ae83ff);
+  box-shadow: 0 0 54px #429eff44;
+}
+.portrait::before, .portrait::after {
+  content: ""; position: absolute; inset: -13px; border: 1px solid #8aceff52;
+  border-radius: 50%; background: radial-gradient(circle at 50% 2%, #aeeaff 0 4px, transparent 5px);
+  animation: spin 18s linear infinite;
+}
+.portrait::after {inset: -26px; opacity: .55; animation: spin 30s linear infinite reverse; animation-delay: -10s}
+.portrait img {display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%}
+.identity h1 {font-size: clamp(26px, 3vw, 42px); letter-spacing: -.055em; line-height: 1.12}
+.identity p {margin-top: 10px; font-size: 16px; color: #b6d8ff}
+.about-actions {display: flex; gap: 10px; justify-content: center; margin-top: 26px}
+.about-layout a, .demo-link {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none; color: #a5ddff; font-weight: 600; font-size: 14px;
+}
+.about-actions a, .demo-link {
+  border-radius: 30px; padding: 12px 17px; border: 1px solid #93cafc55; background: #0c1732;
+}
+.about-actions a:first-child, .demo-link {background: linear-gradient(115deg,#afeaff,#91b8ff); color: #06152a}
+.about-layout a:hover, .demo-link:hover {filter: brightness(1.15)}
+.about-story {padding: clamp(22px, 3vw, 40px); pointer-events: auto}
+.about-story h2 {font-size: 31px; letter-spacing: -.04em}
+.about-story p {margin: 15px 0 23px; color: #cddcef; font-size: 16px; line-height: 1.65}
+.about-story dl {
+  border-block: 1px solid #b6dcff22; padding-block: 24px; margin-bottom: 20px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+}
+.about-story dt {display: flex; gap: 8px; align-items: center; font-weight: 600; margin-bottom: 7px}
+.about-story dt svg {color: #88ceff}
+.about-story dd {font-size: 14px; color: #acbfd8; line-height: 1.55}
+@media(max-width: 860px), (max-height: 690px) {
+  .about-layout {pointer-events: auto; display: block; width: min(92%, 580px); inset: 88px 0 0;
+    max-height: calc(100dvh - 88px); padding-bottom: 32px}
+  .portrait {width: 128px}
+  .identity {margin-bottom: 28px}
+  .about-actions {margin-top: 18px}
+  .about-story dl {grid-template-columns: 1fr}
+  .about-story p {font-size: 15px}
+}
+@media(max-width: 365px){.about-actions a {padding: 11px; font-size: 13px}}

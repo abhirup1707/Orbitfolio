@@ -30,7 +30,7 @@ export default function About() {
 
         <PlanetSky tint="#ceeaff" subdued />
 
-        <AboutView />
+
 
         <OrbitControls
           enablePan={false}
@@ -40,6 +40,7 @@ export default function About() {
           maxDistance={35}
         />
       </Canvas>
+      <AboutView />
     </>
   );
 }

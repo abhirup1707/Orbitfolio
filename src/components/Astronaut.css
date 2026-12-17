@@ -1,91 +1,38 @@
-/* ===========================
-   ASTRONAUT
-=========================== */
-
-.astro-menu {
-
-    position:fixed;
-
-    top:140px;
-    right:40px;
-
-    width:270px;
-
-    padding:20px;
-
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-
-    border-radius:18px;
-
-    background:rgba(20,20,30,.75);
-    backdrop-filter:blur(15px);
-
-    border:1px solid rgba(255,255,255,.15);
-
-    z-index:1000;
+.astronaut-wrapper {
+  position: fixed; right: 3vw; top: 2vh; z-index: 999;
+  display: flex; align-items: center; gap: 10px;
 }
-
-.astro-menu h2{
-
-    margin:0;
-    color:white;
-
-}
-
-.astro-menu button{
-
-    padding:13px;
-
-    font-size:16px;
-    font-weight:bold;
-
-    border:none;
-    border-radius:12px;
-
-    cursor:pointer;
-
-    background:#4FC3F7;
-
-    transition:.25s;
-}
-
-.astro-menu button:hover{
-
-    transform:scale(1.04);
-
-}
-
-/* ===========================
-   MOBILE
-=========================== */
-
-@media (max-width:768px){
-
-.astro-menu {
-
-    top:95px;
-    right:10px;
-
-    width:210px;
-
-    padding:16px;
-
-}
-
-.astro-menu button{
-
-    font-size:14px;
-    padding:11px;
-
-}
-
-}
-.astronaut-wrapper {position: fixed; right: 3vw; top: 2vh; z-index: 999}
 .astro-toggle {display: flex; align-items: center; background: none; border: none; gap: 8px}
 .astro-toggle span {padding: 10px 16px; font-size: 14px}
 .astro-toggle b {margin-left: 6px; color: #84ceff}
 .astronaut {width: clamp(48px, 6.6vw, 106px); animation: drift 5s ease-in-out infinite}
 @keyframes drift {50% {transform: translateY(7px) rotate(3deg)}}
-@media(max-width: 600px){.astro-toggle span {padding: 7px 10px; font-size: 12px}}
+.sound {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid #adcaff35; background: #111c33dc; color: #d4e6ff; font-size: 17px;
+}
+.sound[aria-pressed="true"], .sound:hover {border-color: #87d6ff; color: #87d6ff}
+.astro-menu {
+  position: absolute; right: 0; top: 100%; width: 246px;
+  padding: 10px; animation: reveal .23s ease both;
+  max-height: 70dvh; overflow-y: auto;
+}
+.astro-menu button, .astro-menu a {
+  display: flex; align-items: center; width: 100%; gap: 14px; padding: 15px;
+  background: transparent; color: #edf5ff; font-size: 15px; font-weight: 500;
+  border: none; border-radius: 14px; text-decoration: none; transition: background .2s;
+}
+.astro-menu svg {color: #80cdff; font-size: 19px; transition: transform .24s}
+.astro-menu svg:nth-child(2) {margin-left:auto; font-size: 15px}
+.astro-menu :is(a,button):hover {background: #8abaff1c}
+.astro-menu :is(a,button):hover svg {transform: translateY(-2px) rotate(-8deg)}
+@media(max-width: 600px){
+  .astro-toggle span {padding: 8px 10px; font-size: 12px}
+  .sound {width: 34px; height: 34px}
+  .astronaut-wrapper, .astro-toggle {gap: 5px}
+}
+@media(max-width: 365px){
+  .astronaut {display: none}
+  .astronaut-wrapper {top: 4vh}
+  .astro-menu {margin-top: 10px}
+}

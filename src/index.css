@@ -21,3 +21,36 @@ button {font-family: inherit}
 @media (pointer: fine) and (min-width: 768px) {
   * {cursor: none !important}
 }
+
+.glass {
+  background: linear-gradient(145deg, #192b49ed, #090e20f5 78%);
+  border: 1px solid #bbd7ff36; border-radius: 22px; color: #eef6ff;
+  box-shadow: inset 0 1px #ffffff0d, 0 24px 65px #0006;
+  backdrop-filter: blur(16px);
+}
+@keyframes reveal {from {opacity: 0; translate: 0 8px} to {opacity: 1; translate: 0 0}}
+.launch, .traveling::after {
+  position: fixed; inset: 0; z-index: 2000; background: #030715;
+  pointer-events: none;
+}
+.launch {
+  display: grid; place-content: center; justify-items: center; gap: 24px;
+  font-size: 24px; font-weight: 600; letter-spacing: -.04em;
+}
+.launch i {
+  position: relative; width: 50px; height: 50px;
+  background: radial-gradient(circle at 34% 22%, #bbecff, #3e71ea 38%, #161745 75%);
+  box-shadow: 0 0 48px #67baff70; animation: spin 1.8s infinite linear;
+}
+.launch i::before {
+  content: ""; position: absolute; inset: 15px -16px;
+  border: 2px solid #8ecbff; border-radius: 50%;
+}
+@keyframes spin {to {transform: rotate(360deg)}}
+.traveling::after {content: ""; animation: depart .78s ease-in both}
+@keyframes depart {0%, 67% {opacity: 0} 100% {opacity: 1}}
+.traveling :is(.intro,.explore,.planetLabel) {opacity: 0; transition: opacity .2s; pointer-events: none}
+:focus-visible {outline: 2px solid #8adfff; outline-offset: 3px}
+@media(prefers-reduced-motion: reduce){
+  *, *::before, *::after {animation: none !important; transition: none !important}
+}

@@ -1,59 +1,8 @@
-import { Link } from "react-router-dom";
-import { Canvas } from "@react-three/fiber";
-import PlanetSky from "../../components/Planet/PlanetSky";
-import { OrbitControls } from "@react-three/drei";
-
+import PlanetPage from "../PlanetPage/PlanetPage";
 import AchievementView from "../../components/Planet/AchievementView";
+import { achievements } from "../../data/achievements";
 
-export default function Skills() {
-
-  return (
-
-    <>
-
-      <Link to="/" className="back-link">← Back to Orbitfolio</Link>
-
-      <Canvas dpr={[1, 1.4]} camera={{position:[0,8,16],fov:50}}>
-
-        <color attach="background" args={["#120d00"]} />
-
-<fog attach="fog" args={["#120d00",18,45]} />
-
-        <ambientLight
-intensity={1.8}
-color="#FFF59D"
-/>
-
-<pointLight
-position={[0,0,0]}
-intensity={22}
-color="#FFD54F"
-/>
-
-        <PlanetSky tint="#ffda9f" />
-
-        <AchievementView
-    title="ACHIEVEMENTS"
-
-    planetColor="#d010bd"
-
-    planetTexture="/planet-textures/achievements.jpg"
-
-    moonTexture="/moon-textures/pink-moon.jpg"
-/>
-
-<OrbitControls
-  enablePan={false}
-  enableZoom={true}
-  minDistance={6}
-  maxDistance={35}
-  enableRotate={true}
-/>
-
-      </Canvas>
-
-    </>
-
-  );
-
+export default function Achievements() {
+  return <PlanetPage title="Achievements" background="#120d00" tint="#ffda9f"
+    View={AchievementView} items={achievements} />;
 }

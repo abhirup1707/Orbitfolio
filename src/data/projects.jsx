@@ -1,6 +1,10 @@
 export const projects = [
   {
     name: "Football Draft",
+    url: "https://footyverse-pvp.vercel.app",
+    description: "Draft a starting XI, set your formation and challenge a friend to a live match.",
+    tags: ["React","Node.js","Socket.IO"],
+    source: "https://github.com/abhirup1707/FootballGame",
     icon: "/icons/football-draft.svg",
     orbit: 4,
     size: 1,
@@ -8,6 +12,9 @@ export const projects = [
   },
   {
     name: "Orbitfolio",
+    description: "Explore my work through a solar system with interactive planets and orbiting projects.",
+    tags: ["React","Three.js","WebGL"],
+    source: "https://github.com/abhirup1707/Orbitfolio",
     icon: "/icons/orbitfolio.svg",
     orbit: 4,
     size: 1,
@@ -15,6 +22,8 @@ export const projects = [
   },
   {
     name: "Atlas Multiplayer",
+    description: "Chain place names together in a geography game, solo or with friends.",
+    tags: ["Node.js","Express","Socket.IO"],
     icon: "/icons/atlas.svg",
     orbit: 4,
     size: 0.95,
@@ -23,6 +32,8 @@ export const projects = [
   },
   {
     name: "AI Weather",
+    description: "Check live conditions in any city and ask the chatbot about the local weather.",
+    tags: ["React","JavaScript","Weather API"],
     icon: "/icons/weather.svg",
     orbit: 7,
     size: 0.9,
@@ -31,6 +42,8 @@ export const projects = [
   },
   {
     name: "AI Calculator",
+    description: "A calculator that brings AI assistance to everyday math.",
+    tags: ["AI","Mathematics"],
     icon: "/icons/calculator.svg",
     orbit: 7,
     size: 0.9,
@@ -38,6 +51,8 @@ export const projects = [
   },
   {
     name: "Portfolio Website",
+    description: "Browse my earlier portfolio in a traditional scrolling layout with light and dark themes.",
+    tags: ["HTML","CSS","JavaScript"],
     icon: "/icons/portfolio.svg",
     orbit: 7,
     size: 0.9,
@@ -47,6 +62,8 @@ export const projects = [
 
   {
     name: "Echo",
+    description: "Listen to music, watch videos in sync and play party games with friends.",
+    tags: ["Web app","Real-time media"],
     icon: "/icons/echo.svg",
     orbit: 10,
     size: 1,
@@ -55,6 +72,8 @@ export const projects = [
   },
   {
     name: "RepoLens",
+    description: "Trace code paths and ask questions about the architecture of a public GitHub repository.",
+    tags: ["React","Node.js","Gemini","GitHub API"],
     icon: "/icons/repolens.svg",
     orbit: 10,
     size: 1,
@@ -63,6 +82,8 @@ export const projects = [
   },
   {
     name: "RocketLeague",
+    description: "Drive, boost and score in a side-view car soccer game.",
+    tags: ["JavaScript","Node.js","WebSocket"],
     icon: "/icons/rocket-league.svg",
     orbit: 10,
     size: 1,

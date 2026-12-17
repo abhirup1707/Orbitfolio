@@ -5,7 +5,7 @@ import "./Intro.css";
 
 const icons = [FiUser, FiCode, FiLayers, FiBriefcase, FiAward, FiMail];
 
-export default function Intro() {
+export default function Intro({ select }) {
   return (
     <>
       <header className="intro">
@@ -25,7 +25,11 @@ export default function Intro() {
         <nav aria-label="Portfolio">
           {planets.map(({ id, name, color }) => {
             const Icon = icons[id];
-            return <Link key={id} to={"/" + name.toLowerCase()} style={{ "--accent": color }}>
+            return <Link key={id} onClick={event => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              select(name);
+            }} to={"/" + name.toLowerCase()} style={{ "--accent": color }}>
               <Icon aria-hidden="true"/>{name}
             </Link>;
           })}

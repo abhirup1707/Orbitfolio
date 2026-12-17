@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, CanvasTexture, MathUtils } from "three";
-import { useNavigate } from "react-router-dom";
+import Atmosphere from "./Atmosphere";
 import "../UI/PlanetLabel.css";
 import { Html, useTexture } from "@react-three/drei";
 
@@ -20,12 +20,10 @@ function makeGlow() {
 
 const glow = makeGlow();
 
-export default function Planet({ name, texture, color, distance, speed, angle }) {
+export default function Planet({ name, texture, color, distance, speed, angle, select }) {
   const orbit = useRef();
   const globe = useRef();
   const [hovered, setHovered] = useState(false);
-
-  const navigate = useNavigate();
   const map = useTexture(texture);
   const sun = distance === 0;
   const portrait = window.innerWidth < window.innerHeight;
@@ -42,25 +40,28 @@ export default function Planet({ name, texture, color, distance, speed, angle })
   });
 
   return (
-    <group ref={orbit}>
-      <mesh ref={globe}
+    <group ref={orbit} name={name}>
+      <group ref={globe}>
+      <mesh castShadow={!sun} receiveShadow={!sun}
         onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
         onClick={event => {
           event.stopPropagation();
-          if (event.delta < 6) navigate(url);
+          if (event.delta < 6) select(name);
         }}>
         <sphereGeometry args={[radius, 40, 32]} />
         {sun ? <meshBasicMaterial map={map} toneMapped={false} color={[1.7, 1.3, 1]} /> :
           <meshStandardMaterial map={map} roughness={0.86} emissive={color} emissiveIntensity={0.055} />}
       </mesh>
+      <Atmosphere radius={radius} color={color} active={hovered} />
+      </group>
       <sprite scale={[radius * 7, radius * 7, 1]}>
         <spriteMaterial map={glow} color={sun ? "#ff812d" : color} blending={AdditiveBlending}
           opacity={sun || hovered ? 0.95 : 0.46} transparent depthWrite={false} />
       </sprite>
       <Html center zIndexRange={[30, 1]} position={[0, radius * (portrait ? 1.9 : 1.35), 0]}>
-        <a href={url} className="planetLabel" style={{ "--accent": color }} tabIndex={-1}
-          onClick={event => { event.preventDefault(); navigate(url); }}>
+        <a onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} href={url} className="planetLabel" style={{ "--accent": color }} tabIndex={-1}
+          onClick={event => { event.preventDefault(); select(name); }}>
           {name}
         </a>
       </Html>

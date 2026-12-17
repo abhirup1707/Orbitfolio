@@ -1,56 +1,8 @@
-import { Link } from "react-router-dom";
-import { Canvas } from "@react-three/fiber";
-import PlanetSky from "../../components/Planet/PlanetSky";
-import { OrbitControls } from "@react-three/drei";
-
+import PlanetPage from "../PlanetPage/PlanetPage";
 import ExperienceView from "../../components/Planet/ExperienceView";
+import { experience } from "../../data/experience";
 
 export default function Experience() {
-  return (
-    <>
-      <Link to="/" className="back-link">← Back to Orbitfolio</Link>
-
-      <Canvas dpr={[1, 1.4]}
-        camera={{
-          position: [0, 8, 16],
-          fov: 50,
-        }}
-      >
-        <color attach="background" args={["#120700"]} />
-
-<fog attach="fog" args={["#120700",18,45]} />
-
-        <ambientLight
-intensity={1.8}
-color="#FFD180"
-/>
-
-<pointLight
-position={[0,0,0]}
-intensity={22}
-color="#FFB74D"
-/>
-
-        <PlanetSky tint="#ffc791" />
-
-        <ExperienceView
-    title="EXPERIENCE"
-
-    planetColor="#ecc70a"
-
-    planetTexture="/planet-textures/experience.jpg"
-
-    moonTexture="/moon-textures/brown-moon.jpg"
-/>
-
-        <OrbitControls
-          enablePan={false}
-          enableZoom={true}
-          enableRotate={true}
-          minDistance={6}
-          maxDistance={35}
-        />
-      </Canvas>
-    </>
-  );
+  return <PlanetPage title="Experience" background="#120700" tint="#ffc791"
+    View={ExperienceView} items={experience} />;
 }
