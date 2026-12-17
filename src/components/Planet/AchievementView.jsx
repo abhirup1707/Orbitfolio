@@ -4,7 +4,7 @@ import { Html, useTexture } from "@react-three/drei";
 import { achievements } from "../../data/achievements";
 import OrbitRing from "./OrbitRing";
 
-export default function achievementsView({
+export default function AchievementView({
   planetTexture,
   moonTexture,
   title,
@@ -48,19 +48,7 @@ const moonMap = useTexture(moonTexture);
 />
       </mesh>
 
-      {/* Title */}
-      <Html position={[0, 5, 0]} center>
-        <div
-          style={{
-            color: "#db07c6",
-            fontSize: "42px",
-            fontWeight: "bold",
-            letterSpacing: "2px",
-          }}
-        >
-          ACHIEVEMENTS
-        </div>
-      </Html>
+      <Html position={[0, 5, 0]} center><div className="section-title">{title}</div></Html>
 
       {/* Orbit Rings */}
       <OrbitRing radius={4} />
@@ -82,7 +70,7 @@ const moonMap = useTexture(moonTexture);
             onPointerOver={() => setHoveredMoon(index)}
             onPointerOut={() => setHoveredMoon(null)}
           >
-            <sphereGeometry args={[0.9, 64, 64]} />
+            <sphereGeometry args={[0.9, 32, 24]} />
 
 <meshStandardMaterial
     map={moonMap}

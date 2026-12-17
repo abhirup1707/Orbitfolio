@@ -382,6 +382,8 @@ Tell me something interesting about yourself.
 
 I love creating projects that combine creativity with technology, and Orbitfolio is one of my favorite examples.
 
+
+Other projects: Echo (https://echo-town.vercel.app), RepoLens (https://repolens-github.vercel.app), RocketLeague (https://rocket-league-one.vercel.app).
 `;
 
 export default knowledge;

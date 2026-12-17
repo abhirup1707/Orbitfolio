@@ -2,217 +2,56 @@ import { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html, useTexture } from "@react-three/drei";
 import { projects } from "../../data/projects";
-import OrbitRing from "./OrbitRing";
-import {
-  SiPython,
-  SiJavascript,
-  SiReact,
-  SiThreedotjs,
-  SiNodedotjs,
-  SiMongodb,
-  SiCplusplus,
-  SiOpenjdk,
-} from "react-icons/si";
+import OrbitRing from "../Orbit/OrbitRing";
 
+const rings = [...new Set(projects.map(project => project.orbit))];
+const layout = rings.flatMap((orbit, ring) => {
+  const moons = projects.filter(project => project.orbit === orbit);
+  return moons.map((project, index) => ({
+    ...project,
+    phase: index * 2 * Math.PI / moons.length + Math.PI * (ring % 2 ? -0.5 : 0.5),
+  }));
+});
 
-
-export default function ProjectView({
-  planetTexture,
-  moonTexture,
-  title,
-  planetColor
-}) {
+export default function ProjectView() {
   const moons = useRef([]);
-  const planetRef = useRef();
-  const [hoveredMoon, setHoveredMoon] = useState(null);
-  const mainTexture = useTexture(planetTexture);
-  const moonMap = useTexture(moonTexture);
+  const time = useRef(0);
+  const [hovered, setHovered] = useState(null);
+  const [planet, moon] = useTexture(["/planet-textures/projects.jpg", "/moon-textures/blue-moon.jpg"]);
 
-  useFrame(({ clock }) => {
-    const t = clock.getElapsedTime();
-
-    moons.current.forEach((moon, index) => {
-      if (!moon) return;
-
-      const angle =
-        (index / projects.length) * Math.PI * 2 +
-        t * projects[index].speed
-
-      moon.position.x =
-  Math.cos(angle) * projects[index].orbit;
-
-moon.position.z =
-  Math.sin(angle) * projects[index].orbit;
+  useFrame((_, delta) => {
+    if (!hovered) time.current += Math.min(delta, 0.05);
+    layout.forEach(({ orbit, phase, speed }, index) => {
+      const angle = phase + time.current * speed;
+      moons.current[index].position.set(Math.cos(angle) * orbit, 0, Math.sin(angle) * orbit);
     });
   });
 
   return (
     <>
-      {/* Main Planet */}
-      <mesh ref={planetRef}>
-        <sphereGeometry args={[1.6, 64, 64]} />
-
-        <meshStandardMaterial
-          map={mainTexture}
-          roughness={0.92}
-          metalness={0}
-          emissive={planetColor}
-          emissiveIntensity={0.25}
-        />
+      <mesh>
+        <sphereGeometry args={[1.7, 48, 32]} />
+        <meshStandardMaterial map={planet} emissive="#0b3389" emissiveIntensity={0.4} />
       </mesh>
-
-      {/* Title */}
-      <Html position={[0, 5, 0]} center>
-        <div
-          style={{
-            color: "blue",
-            fontSize: "42px",
-            fontWeight: "bold",
-            letterSpacing: "2px",
-          }}
-        >
-          PROJECTS
-        </div>
-      </Html>
-    {/* Orbit Rings */}
-
-    <OrbitRing radius={4} />
-    <OrbitRing radius={6} />
-    <OrbitRing radius={8} />
-    <OrbitRing radius={10} />
-    <OrbitRing radius={12} />
-    <OrbitRing radius={14} />
-      {/* Orbiting Moons */}
-      {projects.map((project, index) => (
-        <group
-          key={index}
-          ref={(el) => (moons.current[index] = el)}
-        >
-          {/* Moon */}
-<mesh
-  scale={
-    hoveredMoon === index
-      ? projects[index].size + 0.25
-      : projects[index].size + 0.15
-  }
-
-  onPointerOver={() => {
-    setHoveredMoon(index);
-
-    if (project.url) {
-      document.body.style.cursor = "pointer";
-    }
-  }}
-
-  onPointerOut={() => {
-    setHoveredMoon(null);
-    document.body.style.cursor = "default";
-  }}
-
-  onClick={() => {
-    if (project.url) {
-      window.open(project.url, "_blank");
-    }
-  }}
->
-            <sphereGeometry args={[0.9, 64, 64]} />
-
-<meshStandardMaterial
-    map={moonMap}
-    roughness={0.95}
-    metalness={0}
-
-    emissive={planetColor}
-
-    emissiveIntensity={
-        hoveredMoon===index
-        ?0.45
-        :0.15
-    }
-/>
+      {rings.map(radius => <OrbitRing key={radius} radius={radius} />)}
+      {layout.map(({ name, icon, size, url }, index) => (
+        <group key={name} ref={node => { moons.current[index] = node; }}>
+          <mesh scale={size}
+            onClick={event => {
+              event.stopPropagation();
+              if (url && event.delta < 6) window.open(url, "_blank", "noopener,noreferrer");
+            }}>
+            <sphereGeometry args={[0.85, 32, 24]} />
+            <meshStandardMaterial map={moon} emissive="#3076ff" emissiveIntensity={hovered === name ? 0.6 : 0.14} />
           </mesh>
-
-          {/* Icon */}
-          <Html
-  center
-  transform
-  distanceFactor={8}
-  occlude={[planetRef]}
->
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                pointerEvents: "none",
-                transform:
-                  hoveredMoon === index
-                    ? "scale(1.25)"
-                    : "scale(1)",
-                transition: "0.2s",
-                filter:
-                  "drop-shadow(0 0 8px #6EC6FF)",
-              }}
-            >
-              <img
-    src={project.icon}
-    alt={project.name}
-    draggable={false}
-    style={{
-        width:
-            hoveredMoon===index
-            ?
-            "48px"
-            :
-            "38px",
-
-        height:
-            hoveredMoon===index
-            ?
-            "48px"
-            :
-            "38px",
-
-        transition:"0.25s",
-
-        filter:
-        "drop-shadow(0 0 10px #6EC6FF)",
-
-        pointerEvents:"none",
-
-        userSelect:"none"
-    }}
-/>
-            </div>
+          <Html center zIndexRange={[30, 1]}>
+            <a className="moon-link" href={url} target="_blank" rel="noopener noreferrer"
+              onPointerEnter={() => setHovered(name)} onPointerLeave={() => setHovered(null)}
+              onFocus={() => setHovered(name)} onBlur={() => setHovered(null)}>
+              <img src={icon} alt="" draggable={false} />
+              <span>{name}{url && " ↗"}</span>
+            </a>
           </Html>
-
-          {/* Hover Label */}
-          {hoveredMoon === index && (
-            <Html
-              position={[0, 1.1, 0]}
-              center
-              transform
-              distanceFactor={8}
-            >
-              <div
-                style={{
-                  padding: "6px 14px",
-                  background: "rgba(20,20,30,.8)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(255,255,255,.15)",
-                  borderRadius: "12px",
-                  color: "white",
-                  fontSize: "15px",
-                  fontWeight: "600",
-                  whiteSpace: "nowrap",
-                  boxShadow:
-                    "0 0 15px rgba(0,150,255,.3)",
-                }}
-              >
-                {project.name}
-              </div>
-            </Html>
-          )}
         </group>
       ))}
     </>

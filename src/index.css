@@ -11,18 +11,13 @@ body,
   height: 100%;
   overflow: hidden;
   background: #02030a;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 canvas {
   display: block;
 }
-body{
-  cursor:none;
-}
-button {
-  font-family: inherit;
-}
-*{
-    cursor:none !important;
+button {font-family: inherit}
+@media (pointer: fine) and (min-width: 768px) {
+  * {cursor: none !important}
 }

@@ -1,209 +1,69 @@
 import { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import * as THREE from "three";
+import { AdditiveBlending, CanvasTexture, MathUtils } from "three";
 import { useNavigate } from "react-router-dom";
 import "../UI/PlanetLabel.css";
 import { Html, useTexture } from "@react-three/drei";
 
-export default function Planet({
-  name,
-  icon,
-  texture,
-  color,
-  distance,
-  speed,
-  angle,
-  selectedPlanet,
-  setSelectedPlanet,
-  setPlanetPosition,
-}) {
-  const planetRef = useRef();
+function makeGlow() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  for (const [radius, alpha] of [[0, 1], [.27, .95], [.31, .48], [.4, .19], [.6, .06], [1, 0]]) {
+    gradient.addColorStop(radius, "rgba(255,255,255," + alpha + ")");
+  }
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 256, 256);
+  return new CanvasTexture(canvas);
+}
+
+const glow = makeGlow();
+
+export default function Planet({ name, texture, color, distance, speed, angle }) {
+  const orbit = useRef();
+  const globe = useRef();
   const [hovered, setHovered] = useState(false);
-const navigate = useNavigate();
-const planetTexture = useTexture(texture);
-  useFrame(({ clock }) => {
-    if (!planetRef.current) return;
 
-    // Orbit
-    if (distance !== 0) {
-      const t = clock.getElapsedTime();
+  const navigate = useNavigate();
+  const map = useTexture(texture);
+  const sun = distance === 0;
+  const portrait = window.innerWidth < window.innerHeight;
+  const radius = sun ? 3.45 : portrait ? 1.95 : 1.48;
+  const phase = MathUtils.degToRad(angle);
+  const url = "/" + name.toLowerCase();
 
-      const orbitAngle =
-        THREE.MathUtils.degToRad(angle) +
-        t * speed;
-
-      const x = Math.cos(orbitAngle) * distance;
-      const z = Math.sin(orbitAngle) * distance;
-
-      planetRef.current.position.set(x, 0, z);
-    }
-
-    // Rotation
-    planetRef.current.rotation.y +=
-  distance === 0 ? 0.0015 : 0.0025;
-//   if (distance === 0) {
-//   const glow = 1 + Math.sin(clock.getElapsedTime() * 2) * 0.03;
-
-//   planetRef.current.children.forEach((child) => {
-//     if (child.material?.transparent) {
-//       child.scale.set(glow, glow, glow);
-//     }
-//   });
-// }
-    if (distance === 0) {
-  const pulse = 1 + Math.sin(clock.getElapsedTime() * 2) * 0.04;
-
-  planetRef.current.scale.set(pulse, pulse, pulse);
-}
-
-    // Hover scale
-    const targetScale =
-  hovered
-    ? 1.28
-    : distance === 0
-    ? 1
-    : 1;
-
-    planetRef.current.scale.lerp(
-      new THREE.Vector3(
-        targetScale,
-        targetScale,
-        targetScale
-      ),
-      0.08
-    );
-
-    // Send live position to CameraController
-    if (setPlanetPosition) {
-      setPlanetPosition(
-        name,
-        planetRef.current.position.clone()
-      );
-    }
+  useFrame(({ clock }, delta) => {
+    const a = phase + clock.elapsedTime * speed;
+    orbit.current.position.set(Math.cos(a) * distance, 0, Math.sin(a) * distance);
+    globe.current.rotation.y += Math.min(delta, 0.05) * (sun ? 0.09 : 0.15);
+    const scale = MathUtils.damp(globe.current.scale.x, hovered ? 1.12 : 1, 10, delta);
+    globe.current.scale.setScalar(scale);
   });
-const mobile = window.innerWidth < 768;
+
   return (
-      <group
-    ref={planetRef}
-    onPointerOver={() => {
-      setHovered(true);
-      document.body.style.cursor = "pointer";
-    }}
-    onPointerOut={() => {
-      setHovered(false);
-      document.body.style.cursor = "default";
-    }}
-    onClick={() => {
-      navigate("/" + name.toLowerCase());
-    }}
-  >
-    <mesh
-      ref={planetRef}
-      onPointerOver={() => {
-        setHovered(true);
-        document.body.style.cursor = "pointer";
-      }}
-      onPointerOut={() => {
-        setHovered(false);
-        document.body.style.cursor = "default";
-      }}
-onClick={() => {
-  navigate("/" + name.toLowerCase());
-}}
-    >
-<sphereGeometry
-  args={[
-    distance === 0
-      ? 3.6
-      : mobile
-      ? 1.7
-      : 1.4,
-
-    mobile ? 20 : 32,
-    mobile ? 20 : 32,
-  ]}
-/>
-{/* {distance === 0 && (
-  <mesh scale={1.18}>
-    <sphereGeometry args={[2.05, 64, 64]} />
-
-    <meshBasicMaterial
-      color="#ffb347"
-      transparent
-      opacity={0}
-      depthWrite={false}
-    />
-  </mesh>
-)} */}
-<meshStandardMaterial
-  map={planetTexture}
-  roughness={0.95}
-  metalness={0}
-  emissive={distance === 0 ? "#ffb347" : color}
-emissiveIntensity={
-  distance === 0
-    ? 0
-    : hovered
-    ? 0.45
-    : 0.18
-}
-/>
-
-{/* <Html
-  center
-  distanceFactor={10}
-  transform
->
-  <div
-    style={{
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      pointerEvents: "none",
-      filter: `drop-shadow(0 0 15px ${color})`,
-    }}
-  >
-<img
-  src={icon}
-  alt={name}
-  draggable={false}
-  style={{
-width: distance === 0 ? "70px" : mobile ? "52px" : "46px",
-height: distance === 0 ? "70px" : mobile ? "52px" : "46px",
-    pointerEvents: "none",
-    userSelect: "none",
-    filter: `drop-shadow(0 0 12px ${color})`,
-  }}
-/>
-  </div>
-</Html> */}
-
-      {(hovered || (mobile && !document.body.classList.contains("chat-open"))) && (
-        <Html
-          center
-position={[
-  0,
-  distance === 0
-    ? (mobile ? 3.8 : 4.2)
-    : (mobile ? 2.8 : 1.6),
-  0,
-]}
-        >
-<div className="planetLabel">
-
-    <img
-        src={icon}
-        alt={name}
-        draggable={false}
-        className="planetLabelIcon"
-    />
-
-    <span>{name}</span>
-
-</div>
-        </Html>
-      )}
-    </mesh>
+    <group ref={orbit}>
+      <mesh ref={globe}
+        onPointerOver={() => setHovered(true)}
+        onPointerOut={() => setHovered(false)}
+        onClick={event => {
+          event.stopPropagation();
+          if (event.delta < 6) navigate(url);
+        }}>
+        <sphereGeometry args={[radius, 40, 32]} />
+        {sun ? <meshBasicMaterial map={map} toneMapped={false} color={[1.7, 1.3, 1]} /> :
+          <meshStandardMaterial map={map} roughness={0.86} emissive={color} emissiveIntensity={0.055} />}
+      </mesh>
+      <sprite scale={[radius * 7, radius * 7, 1]}>
+        <spriteMaterial map={glow} color={sun ? "#ff812d" : color} blending={AdditiveBlending}
+          opacity={sun || hovered ? 0.95 : 0.46} transparent depthWrite={false} />
+      </sprite>
+      <Html center zIndexRange={[30, 1]} position={[0, radius * (portrait ? 1.9 : 1.35), 0]}>
+        <a href={url} className="planetLabel" style={{ "--accent": color }} tabIndex={-1}
+          onClick={event => { event.preventDefault(); navigate(url); }}>
+          {name}
+        </a>
+      </Html>
     </group>
   );
 }

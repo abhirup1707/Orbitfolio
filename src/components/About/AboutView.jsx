@@ -1,5 +1,4 @@
 import { Html } from "@react-three/drei";
-import ProfileRing from "./ProfileRing";
 
 export default function AboutView() {
   const mobile = window.innerWidth < 768;

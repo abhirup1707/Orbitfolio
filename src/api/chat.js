@@ -1,40 +1,14 @@
-import { GoogleGenAI } from "@google/genai";
-
-import systemPrompt from "../prompts/systemPrompt";
-import knowledge from "../prompts/knowledge";
-
-const ai = new GoogleGenAI({
-  apiKey: import.meta.env.VITE_GEMINI_API_KEY,
-});
-
-export async function askAbhirup(userMessage) {
+export async function askAbhirup(message) {
   try {
-    const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
-
-      config: {
-        systemInstruction: `
-${systemPrompt}
-
-${knowledge}
-`,
-      },
-
-      contents: [
-        {
-          role: "user",
-          parts: [
-            {
-              text: userMessage,
-            },
-          ],
-        },
-      ],
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message }),
+      signal: AbortSignal.timeout(30000),
     });
-
-    return response.text;
-  } catch (err) {
-    console.error(err);
-    return "Sorry, something went wrong.";
+    if (!response.ok) throw new Error();
+    return (await response.json()).reply;
+  } catch {
+    return "Sorry, I couldn't reply. Please try again later.";
   }
 }

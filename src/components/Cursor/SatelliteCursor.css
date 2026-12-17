@@ -3,13 +3,13 @@
   left: 0;
   top: 0;
 
-  width: 48px;
-  height: 48px;
+  width: 30px;
+  height: 30px;
 
   pointer-events: none;
   z-index: 999999;
 
-  transform: translate(-50%, -50%);
+  transform: translate(-100%, -100%);
 }
 
 .satelliteCursor img {

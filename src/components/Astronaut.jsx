@@ -13,16 +13,10 @@ const navigate = useNavigate();
     
 <div className="astronaut-wrapper">
 
-  <div className="click-me">
-     Click Me 👉
-  </div>
-
-  <img
-    src="/astronaut.png"
-    className="astronaut"
-    alt="astronaut"
-    onClick={() => setOpen(!open)}
-  />
+  <button className="astro-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+    <span>{open ? "Close" : "Menu"} <b>{open ? "−" : "+"}</b></span>
+    <img src="/astronaut.png" className="astronaut" alt="" />
+  </button>
 
 </div>
 

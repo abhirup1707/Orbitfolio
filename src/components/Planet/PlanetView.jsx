@@ -3,18 +3,11 @@ import { useFrame } from "@react-three/fiber";
 import { Html, useTexture } from "@react-three/drei";
 import { skills } from "../../data/skills.jsx";
 import OrbitRing from "./OrbitRing";
-import {
-  SiPython,
-  SiJavascript,
-  SiReact,
-  SiThreedotjs,
-  SiNodedotjs,
-  SiMongodb,
-  SiCplusplus,
-  SiOpenjdk,
-} from "react-icons/si";
 
-
+const phases = skills.map(skill => {
+  const peers = skills.filter(other => other.orbit === skill.orbit);
+  return peers.indexOf(skill) / peers.length * Math.PI * 2 + skill.orbit * 0.35;
+});
 
 export default function PlanetView({
   planetTexture,
@@ -34,28 +27,9 @@ const moonMap = useTexture(moonTexture);
     moons.current.forEach((moon, index) => {
       if (!moon) return;
 
-const orbit = skills[index].orbit;
-
-const orbitSkills = skills.filter(
-  (s) => s.orbit === orbit
-);
-
-const orbitIndex = orbitSkills.findIndex(
-  (s) => s.name === skills[index].name
-);
-
-const offset = orbit * 0.35;
-
-const angle =
-  (orbitIndex / orbitSkills.length) * Math.PI * 2 +
-  offset +
-  t * skills[index].speed;
-
-      moon.position.x =
-  Math.cos(angle) * skills[index].orbit;
-
-moon.position.z =
-  Math.sin(angle) * skills[index].orbit;
+      const { orbit, speed } = skills[index];
+      const angle = phases[index] + t * speed;
+      moon.position.set(Math.cos(angle) * orbit, 0, Math.sin(angle) * orbit);
     });
   });
 
@@ -74,19 +48,7 @@ moon.position.z =
 />
       </mesh>
 
-      {/* Title */}
-      <Html position={[0, 5, 0]} center>
-        <div
-          style={{
-            color: "green",
-            fontSize: "42px",
-            fontWeight: "bold",
-            letterSpacing: "2px",
-          }}
-        >
-          SKILLS
-        </div>
-      </Html>
+      <Html position={[0, 5, 0]} center><div className="section-title">{title}</div></Html>
     {/* Orbit Rings */}
 
     <OrbitRing radius={4} />
@@ -111,7 +73,7 @@ scale={
             onPointerOver={() => setHoveredMoon(index)}
             onPointerOut={() => setHoveredMoon(null)}
           >
-            <sphereGeometry args={[0.9, 64, 64]} />
+            <sphereGeometry args={[0.9, 32, 24]} />
 
 <meshStandardMaterial
     map={moonMap}

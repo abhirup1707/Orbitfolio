@@ -1,3 +1,4 @@
+import { AdditiveBlending } from "three";
 import { useTexture } from "@react-three/drei";
 
 export default function RingedPlanet() {
@@ -8,16 +9,19 @@ export default function RingedPlanet() {
 
   return (
     <mesh
-      position={mobile ? [-12, 10, -60] : [-50, 15, -80]}
+      position={mobile ? [23, 0, -60] : [0, -2, -80]}
     >
       <planeGeometry
-        args={mobile ? [20,20] : [35,35]}
+        args={mobile ? [21,21] : [21,21]}
       />
 
       <meshBasicMaterial
         map={texture}
         transparent
-        opacity={100}
+        blending={AdditiveBlending}
+        depthWrite={false}
+        alphaMap={texture}
+        opacity={0.8}
       />
     </mesh>
   );

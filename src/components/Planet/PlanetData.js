@@ -17,7 +17,7 @@ export const planets = [
     color: "#81C784",
     distance: 7,
     speed: 0.010,
-    angle: 20
+    angle: 34
   },
   {
     id: 2,
@@ -27,7 +27,7 @@ export const planets = [
     color: "#4FC3F7",
     distance: 11,
     speed: 0.008,
-    angle: 90
+    angle: 119
   },
   {
     id: 3,
@@ -37,7 +37,7 @@ export const planets = [
     color: "#FFD54F",
     distance: 15,
     speed: 0.006,
-    angle: 170
+    angle: 155
   },
   {
     id: 4,
@@ -47,7 +47,7 @@ export const planets = [
     color: "#BA68C8",
     distance: 19,
     speed: 0.005,
-    angle: 250
+    angle: 230
   },
   {
     id: 5,

@@ -151,3 +151,7 @@ LinkedIn: https://www.linkedin.com/in/abhirupchakrabarti/
 If you like this project, consider giving it a ⭐ on GitHub. It helps others discover the project and supports my work.
 
 Thank you for checking it out! 🚀
+
+## Chat setup
+
+Set GEMINI_API_KEY in your ignored .env file for local development and in Vercel environment variables for deployment. Use npm run dev or npm run preview locally. Deploy the repository including api/chat.js, since a static dist upload alone cannot serve chat. Remove the former VITE_GEMINI_API_KEY variable and rotate any previously published key. Apply request limits on /api/chat at the host to control public usage.

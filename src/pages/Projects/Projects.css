@@ -1,0 +1,66 @@
+.project-heading, .project-list {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+}
+.project-heading {top: 4vh}
+.project-heading h1 {font-size: clamp(34px, 5vh, 60px); letter-spacing: -.04em}
+.moon-link {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: white;
+  text-decoration: none;
+  user-select: none;
+}
+.moon-link img {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 5px #000);
+  transition: transform .2s;
+}
+.moon-link span {
+  position: absolute;
+  top: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 3px 6px;
+  background: #05091ccc;
+  border-radius: 6px;
+}
+.moon-link:hover img {transform: scale(1.2)}
+.moon-link[href]:hover, .project-list a[href]:hover {color: #83daff}
+.project-list {bottom: 3vh}
+.project-list summary {padding: 12px 20px; font-size: 14px}
+.project-list div {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  background: #0b1229fa;
+  border: 1px solid #adcaff35;
+  border-radius: 18px;
+  padding: 12px;
+  max-height: 65vh;
+  overflow: auto;
+}
+.project-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-size: 14px;
+  padding: 10px;
+  text-decoration: none;
+}
+.project-list img {filter: brightness(0) invert(1); width: 20px; height: 20px}
+@media (max-width: 750px) {
+  .project-heading {top: 13vh}
+  .moon-link {width: 32px; height: 32px}
+  .moon-link img {width: 19px; height: 19px}
+  .moon-link span {font-size: clamp(8px, 2.55vw, 11px); padding: 2px; top: 92%}
+}

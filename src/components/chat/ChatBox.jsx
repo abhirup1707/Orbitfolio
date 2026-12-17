@@ -13,7 +13,7 @@ const [loading, setLoading] = useState(false);
   ]);
 
 async function sendMessage() {
-  if (!message.trim()) return;
+  if (loading || !message.trim()) return;
 
   const userText = message;
 
@@ -82,7 +82,7 @@ async function sendMessage() {
 
       <div className="chat-footer">
 
-<input
+<input maxLength={1200}
   value={message}
   onChange={(e) => setMessage(e.target.value)}
   onKeyDown={(e) => {

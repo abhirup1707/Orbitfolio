@@ -10,8 +10,8 @@ export default function BackgroundPlanet() {
     <Billboard
       position={
         mobile
-          ? [18, -8, -70]
-          : [28, -10, -70]
+          ? [-24, -38, -70]
+          : [55, -34, -70]
       }
     >
       <mesh>
@@ -26,7 +26,7 @@ export default function BackgroundPlanet() {
         <meshBasicMaterial
           map={texture}
           transparent
-          opacity={0.7}
+          opacity={0.28}
           depthWrite={false}
         />
       </mesh>

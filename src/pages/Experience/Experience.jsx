@@ -7,22 +7,9 @@ import ExperienceView from "../../components/Planet/ExperienceView";
 export default function Experience() {
   return (
     <>
-      <Link
-        to="/"
-        style={{
-          position: "absolute",
-          top: 40,
-          left: 40,
-          color: "white",
-          zIndex: 100,
-          textDecoration: "none",
-          fontSize: "22px",
-        }}
-      >
-        ← Back to Orbitfolio
-      </Link>
+      <Link to="/" className="back-link">← Back to Orbitfolio</Link>
 
-      <Canvas
+      <Canvas dpr={[1, 1.4]}
         camera={{
           position: [0, 8, 16],
           fov: 50,
@@ -46,7 +33,7 @@ color="#FFB74D"
         <Stars
           radius={250}
           depth={80}
-          count={15000}
+          count={8500}
           factor={6}
           fade
         />

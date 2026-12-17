@@ -7,22 +7,9 @@ import AboutView from "../../components/About/AboutView";
 export default function About() {
   return (
     <>
-      <Link
-        to="/"
-        style={{
-          position: "absolute",
-          top: 40,
-          left: 40,
-          color: "white",
-          zIndex: 100,
-          textDecoration: "none",
-          fontSize: "22px",
-        }}
-      >
-        ← Back to Orbitfolio
-      </Link>
+      <Link to="/" className="back-link">← Back to Orbitfolio</Link>
 
-      <Canvas
+      <Canvas dpr={[1, 1.4]}
         camera={{
           position: [0, 8, 18],
           fov: 50,
@@ -43,7 +30,7 @@ export default function About() {
         <Stars
           radius={250}
           depth={80}
-          count={15000}
+          count={8500}
           factor={5}
           fade
         />

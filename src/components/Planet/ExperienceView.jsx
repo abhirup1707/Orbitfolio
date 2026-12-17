@@ -50,19 +50,7 @@ const moonMap = useTexture(moonTexture);
 />
       </mesh>
 
-      {/* Title */}
-      <Html position={[0, 5, 0]} center>
-        <div
-          style={{
-            color: "yellow",
-            fontSize: "42px",
-            fontWeight: "bold",
-            letterSpacing: "2px",
-          }}
-        >
-          EXPERIENCE
-        </div>
-      </Html>
+      <Html position={[0, 5, 0]} center><div className="section-title">{title}</div></Html>
 
       {/* Orbit Rings */}
       <OrbitRing radius={4} />
@@ -84,7 +72,7 @@ const moonMap = useTexture(moonTexture);
             onPointerOver={() => setHoveredMoon(index)}
             onPointerOut={() => setHoveredMoon(null)}
           >
-            <sphereGeometry args={[0.9, 64, 64]} />
+            <sphereGeometry args={[0.9, 32, 24]} />
 
 <meshStandardMaterial
     map={moonMap}

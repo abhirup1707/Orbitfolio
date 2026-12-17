@@ -4,7 +4,7 @@ import { Html, useTexture } from "@react-three/drei";
 import { contacts } from "../../data/contacts";
 import OrbitRing from "./OrbitRing";
 
-export default function contactsView({
+export default function ContactView({
   planetTexture,
   moonTexture,
   title,
@@ -48,19 +48,7 @@ const moonMap = useTexture(moonTexture);
 />
       </mesh>
 
-      {/* Title */}
-      <Html position={[0, 5, 0]} center>
-        <div
-          style={{
-            color: "#7a07af",
-            fontSize: "42px",
-            fontWeight: "bold",
-            letterSpacing: "2px",
-          }}
-        >
-          CONTACTS
-        </div>
-      </Html>
+      <Html position={[0, 5, 0]} center><div className="section-title">{title}</div></Html>
 
       {/* Orbit Rings */}
       <OrbitRing radius={4} />
@@ -94,7 +82,7 @@ const moonMap = useTexture(moonTexture);
     window.open(item.url, "_blank");
   }}
 >
-            <sphereGeometry args={[0.9, 64, 64]} />
+            <sphereGeometry args={[0.9, 32, 24]} />
 
 <meshStandardMaterial
     map={moonMap}

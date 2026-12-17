@@ -8,8 +8,7 @@ function Star({ offset }) {
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime() + offset;
 
-    // Every 3.5 seconds
-    const cycle = t % 3.5;
+    const cycle = t % 8;
 
     if (cycle < 1) {
       const p = cycle / 1;
@@ -31,7 +30,7 @@ function Star({ offset }) {
   });
 
   return (
-    <group ref={ref}>
+    <group ref={ref} rotation={[0, 0, -0.34]}>
       <mesh>
         <sphereGeometry args={[0.12, 12, 12]} />
         <meshBasicMaterial color="white" toneMapped={false} />
@@ -47,11 +46,6 @@ function Star({ offset }) {
         />
       </mesh>
 
-      <pointLight
-        color="#AEE8FF"
-        intensity={2}
-        distance={8}
-      />
     </group>
   );
 }
@@ -60,8 +54,7 @@ export default function ShootingStar() {
   return (
     <>
       <Star offset={0} />
-      <Star offset={1.2} />
-      <Star offset={2.4} />
+
       <Star offset={3.1} />
     </>
   );

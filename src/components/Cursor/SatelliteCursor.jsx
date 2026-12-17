@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
+
 import "./SatelliteCursor.css";
 
 export default function SatelliteCursor() {
@@ -7,12 +7,8 @@ export default function SatelliteCursor() {
 
   useEffect(() => {
     const move = (e) => {
-      gsap.to(cursorRef.current, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.18,
-        ease: "power3.out",
-      });
+      cursorRef.current.style.transform =
+        "translate3d(" + e.clientX + "px," + e.clientY + "px,0) translate(-50%, -50%)";
     };
 
     window.addEventListener("mousemove", move);

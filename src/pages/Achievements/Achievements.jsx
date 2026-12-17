@@ -10,22 +10,9 @@ export default function Skills() {
 
     <>
 
-      <Link
-        to="/"
-        style={{
-          position:"absolute",
-          top:40,
-          left:40,
-          color:"white",
-          zIndex:100,
-          textDecoration:"none",
-          fontSize:"22px"
-        }}
-      >
-        ← Back to Orbitfolio
-      </Link>
+      <Link to="/" className="back-link">← Back to Orbitfolio</Link>
 
-      <Canvas camera={{position:[0,8,16],fov:50}}>
+      <Canvas dpr={[1, 1.4]} camera={{position:[0,8,16],fov:50}}>
 
         <color attach="background" args={["#120d00"]} />
 
@@ -45,7 +32,7 @@ color="#FFD54F"
         <Stars
           radius={250}
           depth={80}
-          count={22000}
+          count={8500}
           factor={6}
           fade
         />
